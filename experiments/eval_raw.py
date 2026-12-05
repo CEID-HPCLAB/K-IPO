@@ -154,9 +154,13 @@ def main():
         
         kendall_tau.append(kendalltau(rank_a[common], rank_b[common]).statistic)
 
-    avg_tau = round(np.mean(kendall_tau), 4)
+    avg_tau = round(np.nanmean(kendall_tau), 4)
 
-    console.print(f"[dark_orange][INFO] average kendall's tau ->[/dark_orange] "f"[white]{avg_tau}[/white]")
+    tau_form = " | ".join(f"[bold]{m}[/bold]: [bright_cyan]{t:.4f}[/bright_cyan]"
+                          for m, t in zip(["shap", "sofi", "gaminet"], kendall_tau))
+
+    console.print(f"[dark_orange][INFO] kendall's tau ->[/dark_orange] {tau_form}")
+    console.print(f"[dark_orange][INFO] average kendall's tau ->[/dark_orange] [white]{avg_tau:.4f}[/white]")
 
 
 if __name__ == "__main__":
