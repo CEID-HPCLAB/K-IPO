@@ -12,6 +12,16 @@ logging.getLogger().setLevel(logging.WARNING)
 logging.getLogger("smote_variants").setLevel(logging.WARNING)
 warnings.filterwarnings("ignore")
 
+def is_nominal(col):
+    if isinstance(col, str):
+        return True
+    if "order" in col:           
+        return not col["order"]
+    
+    opts = next(iter(col.values()))       
+    
+    return not (opts or {}).get("order") if isinstance(opts, dict) else not opts
+
 def main():
 
     def load_config():
@@ -34,6 +44,8 @@ def main():
         conf = yaml.safe_load(f)
 
     cat_cols = [list(col.keys())[0] for col in conf.get("cat_cols", [])]; num_cols = conf.get("num_cols", [])
+
+    nominal_cols = [col if isinstance(col, str) else next(iter(col)) for col in conf.get("cat_cols") or [] if is_nominal(col)]
 
     if not bool(cat_cols) and "SMOTENC" == GENERATOR:
         raise ValueError("SMOTENC can't support datasets with only numerical features")
@@ -79,6 +91,11 @@ def main():
     X_train = X.iloc[:len(X_train)].reset_index(drop = True)
     X_test  = X.iloc[len(X_train):].reset_index(drop = True)
 
+    if nominal_cols:
+        nominal_idx = [X_train.columns.get_loc(c) for c in nominal_cols]
+    else:
+        nominal_idx = None; nominal_cols = None
+
     gen_params = run_config["gen_params"]
     
     gen_conf = {
@@ -95,7 +112,7 @@ def main():
     if not WITHOUT_KIPO:
         kipo = KIPO(num_features, tau_threshold = TAU_THRESHOLD, topk_ordering = TOPK_ORDERING, topk_overlap = TOPK_OVERLAP)
 
-        kipo_X_aug, kipo_y_aug, info = kipo.select(X_train, y_train, X_test, y_test, ratio = BALANCE_RATIO,
+        kipo_X_aug, kipo_y_aug, info = kipo.select(X_train, y_train, X_test, y_test, ratio = BALANCE_RATIO, nominal_cols = nominal_cols,
                                             generator = gen_conf["method"], preprocessing = pipeline, **gen_conf["params"])
 
         print("[INFO] K-IPO augmentation completed")
@@ -109,7 +126,7 @@ def main():
 
         print("[INFO] raw augmentation completed")
 
-        raw_aug_imp = compute_importance(mode = "f-score_ANOVA", X_train = raw_gen_X_aug, y_train = raw_gen_y_aug.values.ravel())  
+        raw_aug_imp = compute_importance(score = "f-score_ANOVA", X_train = raw_gen_X_aug, y_train = raw_gen_y_aug.values.ravel(), nominal_cols = nominal_idx)  
         raw_kendall_t = kendall_tau(raw_imp, raw_aug_imp)
         
         print(f"[INFO] achieved kendall's tau: {raw_kendall_t:.4f} | generated samples: {raw_gen_y_aug.shape[0] - minor - (raw_gen_y_aug == 0).sum().iloc[0]}")
