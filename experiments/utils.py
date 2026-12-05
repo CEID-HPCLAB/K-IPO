@@ -5,9 +5,14 @@ from sklearn.metrics import (f1_score, roc_auc_score, average_precision_score,
                              matthews_corrcoef, balanced_accuracy_score, accuracy_score, 
                              precision_score, recall_score, precision_recall_curve, roc_curve)
 from sklearn.neighbors import NearestNeighbors
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.base import clone
 
 from scikit_posthocs import posthoc_nemenyi_friedman
 from scipy.stats import friedmanchisquare, wilcoxon, studentized_range
+
+import shap
 
 import matplotlib.pyplot as plt
 
@@ -75,7 +80,7 @@ def calculate_threshold(labels, probs, criterion = "geo_mean", cost_matrix = Non
 def compute_explanations(X_train, y_train, X_test, y_test, estimator, num_cols, cat_cols, mode):
     expl = compute_importance(X_train = X_train, y_train = y_train, estimator = estimator,
                                             X_test = X_test, y_test = y_test, num_cols = num_cols, 
-                                            cat_cols = cat_cols, mode = mode)
+                                            cat_cols = cat_cols, score = mode)
     if isinstance(expl, pd.Series):
         ranking = expl.sort_values(ascending = False).index.tolist()
     else:
@@ -571,3 +576,77 @@ def create_nemenyi_table(mats):
             })
 
     return pd.DataFrame(rows).sort_values(["Metric", "Nemenyi_p_value", "Method_1", "Method_2"]).reset_index(drop = True) if rows else pd.DataFrame()
+
+
+def pairwise_mi(X, y, scorer):
+    def _mi_2d(p):
+        m = p > 0; pa, pc = p.sum(1, keepdims = True), p.sum(0, keepdims = True)
+        
+        return float((p[m] * np.log(p[m] / (pa @ pc)[m])).sum())
+
+    C = scorer._codes(X)
+    n1, n0 = (y == 1).sum(), (y == 0).sum()	
+    
+    if n1 == 0 or n0 == 0:
+        return np.full(scorer.d, np.nan)
+            
+    w = np.where(y == 1, 0.5 / n1, 0.5 / n0)
+    B, D = scorer.B, scorer.d
+    
+    marg = np.empty(D)
+    for j in range(D):
+        p = np.bincount(C[:, j] * 2 + y, weights = w, minlength = B * 2).reshape(B, 2)
+        marg[j] = _mi_2d(p)
+    
+    cond = np.zeros((D, D))
+    
+    for l in range(D):
+        for j in range(D):
+            if j == l:
+                continue
+            
+            p = np.bincount((C[:, l] * B + C[:, j]) * 2 + y, weights = w, minlength = B * B * 2).reshape(B, B, 2)
+            pl = p.sum((1, 2)); tot = 0.0
+            
+            for a in np.flatnonzero(pl > 0):
+                tot += pl[a] * _mi_2d(p[a] / pl[a])
+            
+            cond[l, j] = tot
+    
+    return np.maximum(marg, cond.max(0))
+
+    
+class PairwiseMI():
+    def __init__(self, X_ref, n_cols, n_bins = 10, cat_cols = ()):
+        X_ref = np.asarray(X_ref, dtype = float)
+        
+        self.d = n_cols
+        self.cat_cols = cat_cols
+        
+        self.edges = {j: np.quantile(X_ref[:, j], np.linspace(0, 1, n_bins + 1)[1:-1])
+                      for j in range(self.d) if j not in self.cat_cols}
+        self.B = n_bins
+
+
+    def _codes(self, X):
+        X = np.asarray(X)
+        C = np.empty(X.shape, dtype = int)
+        
+        for j in range(self.d):
+            C[:, j] = np.clip(np.round(X[:, j]), 0, self.B - 1).astype(int) if j in self.cat_cols \
+                else np.searchsorted(self.edges[j], X[:, j], side = "right")
+        
+        return C
+
+
+def shap_importance(X, y, est, seed = None, test_size = 0.2):
+    X_train, X_test, y_train, _ = train_test_split(X, y, test_size = test_size, random_state = seed, stratify = y)
+
+    model = clone(est).fit(X_train, y_train)
+
+    shap_vals = shap.TreeExplainer(model, feature_perturbation = "tree_path_dependent")(X_test).values
+
+    if shap_vals.ndim == 3:
+        shap_vals = shap_vals[:, :, 1]
+    
+    return pd.Series(np.abs(shap_vals).mean(0), index = X.columns if isinstance(X, pd.DataFrame) else range(X.shape[1]))
