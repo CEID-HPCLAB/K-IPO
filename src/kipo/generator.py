@@ -10,6 +10,8 @@ from ctgan import CTGAN, TVAE
 
 from sdv.single_table import GaussianCopulaSynthesizer
 
+from kipo.utils import seed_sdv
+
 
 def generate_data_pool(generator, X_train, y_train, chunk_size, kipo = True, **gen_args):
 
@@ -59,9 +61,12 @@ def generate_data_pool(generator, X_train, y_train, chunk_size, kipo = True, **g
             )
         
         case "gaussiancopula":
-            _ = gen_args.pop("random_state", "")
+            seed = gen_args.pop("random_state", None)
+            if seed is None:
+                seed = int(np.random.default_rng().integers(2**31 - 1))
 
             (gen := GaussianCopulaSynthesizer(**gen_args)).fit(X_train[y_train[y_train.columns[0]] == 1])
+            seed_sdv(gen, seed)
             
             gen_samples = gen.sample(chunk_size); X_aug = pd.concat([X_train, gen_samples], ignore_index = True)
             y_aug = pd.concat([y_train, pd.DataFrame({y_train.columns[0]: [1] * chunk_size})], ignore_index = True)
