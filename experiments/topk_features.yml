@@ -2,15 +2,15 @@ abalone: 6
 
 ai4i2020: 3
 
-airlines: 5
+airlines: 3
 
 bank-customer-churn-prediction: 4
 
-bank-marketing: 5
+bank-marketing: 6
 
 bank32nh: 3
 
-churn: 7
+churn: 8
 
 fried: 3
 
@@ -26,9 +26,9 @@ online-shoppers-purchasing-intention: 6
 
 pen-digits: 9
 
-rl: 5
+rl: 6
 
-seismic-bumps: 10
+seismic-bumps: 6
 
 ur3-cobot-ops: 12
 
