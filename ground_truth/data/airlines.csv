@@ -1,8 +1,8 @@
-Distance Correlation,MI,Laplacian Score,ReliefF,Gini Index,JMI,MRI
-Time,Airline,Time,Time,Airline,Flight,Flight
-Airline,Time,Airline,AirportFrom,Time,Time,Time
-AirportTo,Length,AirportTo,AirportTo,Length,Length,Length
-Length,AirportFrom,Flight,Length,AirportTo,AirportTo,AirportTo
-Flight,AirportTo,Length,Flight,AirportFrom,AirportFrom,AirportFrom
-AirportFrom,Flight,AirportFrom,Airline,Flight,Airline,Airline
+Distance Correlation,MI,KS,ReliefF,Gini Index,JMI,MRI
+Time,Airline,Airline,Time,Airline,Flight,Flight
+Airline,Time,Time,AirportFrom,Time,Time,Time
+AirportTo,AirportFrom,AirportTo,AirportTo,Length,Length,Length
+Length,AirportTo,AirportFrom,Length,AirportTo,AirportTo,AirportTo
+Flight,Flight,Length,Flight,AirportFrom,AirportFrom,AirportFrom
+AirportFrom,Length,Flight,Airline,Flight,Airline,Airline
 DayOfWeek,DayOfWeek,DayOfWeek,DayOfWeek,DayOfWeek,DayOfWeek,DayOfWeek

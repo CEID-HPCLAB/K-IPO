@@ -1,17 +1,17 @@
-Distance Correlation,MI,Laplacian Score,ReliefF,Gini Index,JMI,MRI
+Distance Correlation,MI,KS,ReliefF,Gini Index,JMI,MRI
 duration,duration,duration,duration,duration,balance,balance
-previous,poutcome,contact,day,pdays,duration,duration
-contact,pdays,previous,job,poutcome,age,age
-pdays,previous,housing,month,previous,day,day
-poutcome,balance,pdays,age,month,month,month
-housing,day,poutcome,contact,age,pdays,job
-month,education,loan,education,contact,job,pdays
-loan,job,campaign,loan,housing,previous,campaign
-balance,age,age,marital,balance,poutcome,previous
-campaign,month,education,balance,loan,campaign,poutcome
-age,marital,month,poutcome,day,education,education
-education,housing,job,housing,campaign,contact,marital
-marital,contact,balance,pdays,job,marital,contact
-job,campaign,marital,previous,education,housing,housing
-day,loan,day,default,marital,loan,loan
-default,default,default,campaign,default,default,default
+previous,pdays,contact,day,pdays,duration,duration
+contact,month,poutcome,job,previous,age,age
+pdays,poutcome,pdays,month,poutcome,day,day
+poutcome,previous,previous,age,month,month,month
+housing,day,housing,contact,age,pdays,job
+month,balance,balance,education,contact,job,pdays
+loan,contact,month,loan,housing,previous,campaign
+balance,housing,job,marital,balance,poutcome,previous
+campaign,job,campaign,balance,loan,campaign,poutcome
+age,age,age,poutcome,day,education,education
+education,loan,loan,housing,campaign,contact,marital
+marital,education,education,pdays,job,marital,contact
+job,marital,marital,previous,education,housing,housing
+day,default,day,default,marital,loan,loan
+default,campaign,default,campaign,default,default,default
