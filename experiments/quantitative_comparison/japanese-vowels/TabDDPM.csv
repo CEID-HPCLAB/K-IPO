@@ -1,0 +1,5 @@
+dataset_idx,acceptance_rate,pool_generations,total_evaluations
+1,0.2034,55,850
+2,0.3527,14,439
+3,0.7871,7,85
+4,0.2164,18,441
