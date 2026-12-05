@@ -1,7 +1,7 @@
 Method,Average_Rank
-K-IPO,1.4
-SMOTE,2.075
-TVAE,3.95
-CTGAN,4.375
+K-IPO,1.45
+SMOTE,2.025
+TVAE,3.9
+CTGAN,4.325
 TabDDPM,4.4
-GaussianCopula,4.8
+GaussianCopula,4.9

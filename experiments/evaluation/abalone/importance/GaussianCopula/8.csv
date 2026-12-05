@@ -1,9 +1,9 @@
 shap,sofi,GAMINet
 Shell weight,Shell weight,Shell weight
-Height,Height,Shucked weight
-Diameter,Shucked weight,Whole weight
-Length,Sex,Diameter
-Whole weight,Viscera weight,Height
-Viscera weight,Whole weight,Viscera weight
-Shucked weight,Length,Length
-Sex,Diameter,Sex
+Diameter,Diameter,Shucked weight
+Height,Sex,Diameter
+Viscera weight,Height,Whole weight
+Length,Viscera weight,Length
+Whole weight,Length,Viscera weight
+Shucked weight,Whole weight,Height
+Sex,Shucked weight,Sex

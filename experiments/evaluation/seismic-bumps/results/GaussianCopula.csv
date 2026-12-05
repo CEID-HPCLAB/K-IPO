@@ -1,11 +1,11 @@
 data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
-./evaluation/seismic-bumps/datasets/GaussianCopula/1.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/2.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/3.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/4.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/5.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/6.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/7.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/8.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/9.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
-./evaluation/seismic-bumps/datasets/GaussianCopula/10.csv,0.619,0,2584,3379,0.8405,0.9438,0.9664,0.932,0.9,0.9649,0.9698,0.8859,0.9383,0.719
+./evaluation/seismic-bumps/datasets/GaussianCopula/1.csv,0.6381,0,2584,3379,0.8354,0.9416,0.9597,0.9298,0.9017,0.9659,0.9701,0.8811,0.9366,0.4841
+./evaluation/seismic-bumps/datasets/GaussianCopula/2.csv,0.6381,0,2584,3379,0.8354,0.9416,0.9597,0.9298,0.9017,0.9659,0.9701,0.8811,0.9366,0.4841
+./evaluation/seismic-bumps/datasets/GaussianCopula/3.csv,0.6381,0,2584,3379,0.8354,0.9416,0.9597,0.9298,0.9017,0.9659,0.9701,0.8811,0.9366,0.4841
+./evaluation/seismic-bumps/datasets/GaussianCopula/4.csv,0.6571,0,2584,3379,0.8276,0.9379,0.9728,0.9235,0.8793,0.9647,0.9683,0.8749,0.9306,0.5
+./evaluation/seismic-bumps/datasets/GaussianCopula/5.csv,0.6571,0,2584,3379,0.8276,0.9379,0.9728,0.9235,0.8793,0.9647,0.9683,0.8749,0.9306,0.5
+./evaluation/seismic-bumps/datasets/GaussianCopula/6.csv,0.6,0,2584,3379,0.8365,0.943,0.9511,0.9327,0.9155,0.9667,0.9712,0.8842,0.9396,0.4841
+./evaluation/seismic-bumps/datasets/GaussianCopula/7.csv,0.6,0,2584,3379,0.8365,0.943,0.9511,0.9327,0.9155,0.9667,0.9712,0.8842,0.9396,0.4841
+./evaluation/seismic-bumps/datasets/GaussianCopula/8.csv,0.6,0,2584,3379,0.8365,0.943,0.9511,0.9327,0.9155,0.9667,0.9712,0.8842,0.9396,0.4841
+./evaluation/seismic-bumps/datasets/GaussianCopula/9.csv,0.619,0,2584,3379,0.822,0.9379,0.9469,0.9263,0.9069,0.9639,0.969,0.8734,0.934,0.4603
+./evaluation/seismic-bumps/datasets/GaussianCopula/10.csv,0.619,0,2584,3379,0.822,0.9379,0.9469,0.9263,0.9069,0.9639,0.969,0.8734,0.934,0.4603

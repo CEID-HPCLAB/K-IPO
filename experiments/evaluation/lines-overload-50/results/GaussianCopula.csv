@@ -1,11 +1,11 @@
 data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
-./evaluation/lines-overload-50/datasets/GaussianCopula/1.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/2.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/3.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/4.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/5.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/6.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/7.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/8.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/9.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
-./evaluation/lines-overload-50/datasets/GaussianCopula/10.csv,0.7785,1,4368,5695,0.9756,0.9947,0.99,0.994,0.998,0.9997,0.9995,0.9893,0.9951,0.6355
+./evaluation/lines-overload-50/datasets/GaussianCopula/1.csv,0.7662,1,4368,5663,0.9746,0.9956,0.9929,0.9949,0.9969,0.9998,0.9997,0.991,0.9958,0.6333
+./evaluation/lines-overload-50/datasets/GaussianCopula/2.csv,0.776,1,4368,5663,0.9744,0.996,0.9929,0.9954,0.9979,0.9998,0.9998,0.9919,0.9963,0.6377
+./evaluation/lines-overload-50/datasets/GaussianCopula/3.csv,0.7783,1,4368,5663,0.9768,0.9951,0.9919,0.9944,0.9969,0.9998,0.9998,0.9901,0.9954,0.6303
+./evaluation/lines-overload-50/datasets/GaussianCopula/4.csv,0.7575,0,4368,5663,0.9744,0.9956,0.9919,0.9949,0.9979,0.9997,0.9997,0.991,0.9959,0.6403
+./evaluation/lines-overload-50/datasets/GaussianCopula/5.csv,0.7786,1,4368,5663,0.9759,0.9956,0.9919,0.9949,0.9979,0.9998,0.9998,0.991,0.9959,0.6286
+./evaluation/lines-overload-50/datasets/GaussianCopula/6.csv,0.7782,1,4368,5663,0.9744,0.9938,0.9908,0.9928,0.9949,0.9995,0.9994,0.9874,0.994,0.6355
+./evaluation/lines-overload-50/datasets/GaussianCopula/7.csv,0.7681,1,4368,5663,0.9759,0.9951,0.9928,0.9944,0.9959,0.9997,0.9997,0.9901,0.9952,0.6346
+./evaluation/lines-overload-50/datasets/GaussianCopula/8.csv,0.7725,1,4368,5663,0.9735,0.9951,0.9899,0.9944,0.999,0.9998,0.9998,0.9902,0.9956,0.6351
+./evaluation/lines-overload-50/datasets/GaussianCopula/9.csv,0.7727,1,4368,5663,0.9722,0.996,0.9929,0.9954,0.9979,0.9998,0.9997,0.9919,0.9963,0.6411
+./evaluation/lines-overload-50/datasets/GaussianCopula/10.csv,0.7745,1,4368,5663,0.9773,0.9956,0.9929,0.9949,0.9969,0.9998,0.9997,0.991,0.9958,0.6381

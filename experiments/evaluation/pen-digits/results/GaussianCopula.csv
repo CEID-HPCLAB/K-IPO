@@ -1,11 +1,11 @@
 data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
-./evaluation/pen-digits/datasets/GaussianCopula/1.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/2.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/3.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/4.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/5.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/6.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/7.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/8.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/9.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
-./evaluation/pen-digits/datasets/GaussianCopula/10.csv,0.65,0,10992,13910,0.9979,0.998,0.9971,0.9977,0.9983,0.9999,0.9999,0.996,0.9981,0.6349
+./evaluation/pen-digits/datasets/GaussianCopula/1.csv,0.5333,0,10992,13910,0.9946,0.9977,0.9979,0.9973,0.9966,0.9999,0.9999,0.9952,0.9975,0.5556
+./evaluation/pen-digits/datasets/GaussianCopula/2.csv,0.65,0,10992,13910,0.9959,0.9973,0.9962,0.9969,0.9975,0.9999,0.9999,0.9945,0.9973,0.5714
+./evaluation/pen-digits/datasets/GaussianCopula/3.csv,0.6667,0,10992,13910,0.9946,0.998,0.9967,0.9977,0.9987,1.0,1.0,0.996,0.9981,0.5979
+./evaluation/pen-digits/datasets/GaussianCopula/4.csv,0.6667,3,10992,13910,0.9942,0.9978,0.9958,0.9975,0.9992,1.0,1.0,0.9956,0.998,0.5979
+./evaluation/pen-digits/datasets/GaussianCopula/5.csv,0.6333,0,10992,13910,0.994,0.9977,0.9975,0.9973,0.9971,0.9999,0.9999,0.9952,0.9976,0.5979
+./evaluation/pen-digits/datasets/GaussianCopula/6.csv,0.6333,0,10992,13910,0.994,0.998,0.9971,0.9977,0.9983,1.0,1.0,0.996,0.9981,0.5979
+./evaluation/pen-digits/datasets/GaussianCopula/7.csv,0.6833,0,10992,13910,0.9946,0.998,0.9996,0.9977,0.9958,1.0,1.0,0.996,0.9977,0.6138
+./evaluation/pen-digits/datasets/GaussianCopula/8.csv,0.5667,0,10992,13910,0.9953,0.9978,0.9987,0.9975,0.9962,1.0,1.0,0.9956,0.9976,0.5714
+./evaluation/pen-digits/datasets/GaussianCopula/9.csv,0.5833,0,10992,13910,0.9953,0.9975,0.9971,0.9971,0.9971,0.9999,0.9998,0.9949,0.9974,0.6032
+./evaluation/pen-digits/datasets/GaussianCopula/10.csv,0.5667,0,10992,13910,0.9954,0.9982,0.9975,0.9979,0.9983,1.0,1.0,0.9963,0.9982,0.5344

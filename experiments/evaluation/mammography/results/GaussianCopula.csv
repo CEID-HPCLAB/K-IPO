@@ -1,11 +1,11 @@
 data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
-./evaluation/mammography/datasets/GaussianCopula/1.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/2.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/3.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/4.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/5.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/6.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/7.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/8.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/9.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
-./evaluation/mammography/datasets/GaussianCopula/10.csv,0.6,0,11183,15291,0.9617,0.9814,0.9808,0.9782,0.9756,0.9973,0.9968,0.9619,0.9806,0.4444
+./evaluation/mammography/datasets/GaussianCopula/1.csv,0.7333,0,11183,15291,0.9567,0.9814,0.9816,0.9782,0.9748,0.9974,0.9968,0.962,0.9805,0.4127
+./evaluation/mammography/datasets/GaussianCopula/2.csv,0.6,0,11183,15291,0.9586,0.9771,0.9694,0.9734,0.9775,0.9962,0.9957,0.9534,0.9772,0.4127
+./evaluation/mammography/datasets/GaussianCopula/3.csv,0.6,0,11183,15291,0.9608,0.982,0.9808,0.979,0.9771,0.9969,0.9965,0.9633,0.9814,0.4127
+./evaluation/mammography/datasets/GaussianCopula/4.csv,0.6,0,11183,15291,0.9608,0.982,0.9808,0.979,0.9771,0.9969,0.9965,0.9633,0.9814,0.4127
+./evaluation/mammography/datasets/GaussianCopula/5.csv,0.6,0,11183,15291,0.9586,0.9809,0.9743,0.9778,0.9813,0.9973,0.9969,0.961,0.9809,0.4286
+./evaluation/mammography/datasets/GaussianCopula/6.csv,0.6,0,11183,15291,0.9626,0.9807,0.9732,0.9776,0.9821,0.9976,0.997,0.9608,0.9809,0.4127
+./evaluation/mammography/datasets/GaussianCopula/7.csv,0.7333,0,11183,15291,0.9594,0.9817,0.9756,0.9788,0.9821,0.9974,0.9969,0.9628,0.9817,0.4127
+./evaluation/mammography/datasets/GaussianCopula/8.csv,0.6,0,11183,15291,0.957,0.9774,0.9622,0.9741,0.9863,0.9971,0.9963,0.9544,0.9785,0.4127
+./evaluation/mammography/datasets/GaussianCopula/9.csv,0.6,0,11183,15291,0.9592,0.9784,0.9691,0.975,0.9809,0.9971,0.9966,0.9561,0.9787,0.4286
+./evaluation/mammography/datasets/GaussianCopula/10.csv,0.6,0,11183,15291,0.9653,0.9822,0.982,0.9792,0.9764,0.9975,0.997,0.9636,0.9815,0.4286

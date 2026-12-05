@@ -1,7 +1,7 @@
 shap,sofi,GAMINet
-Torque [Nm],Tool wear [min],Torque [Nm]
-Rotational speed [rpm],Rotational speed [rpm],Tool wear [min]
-Tool wear [min],Torque [Nm],Air temperature [K]
-Air temperature [K],Air temperature [K],Rotational speed [rpm]
-Process temperature [K],Type,Process temperature [K]
-Type,Process temperature [K],Type
+Rotational speed [rpm],Rotational speed [rpm],Rotational speed [rpm]
+Torque [Nm],Torque [Nm],Torque [Nm]
+Tool wear [min],Tool wear [min],Tool wear [min]
+Air temperature [K],Air temperature [K],Air temperature [K]
+Process temperature [K],Process temperature [K],Process temperature [K]
+Type,Type,Type
