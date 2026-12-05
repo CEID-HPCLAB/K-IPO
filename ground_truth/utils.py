@@ -3,6 +3,8 @@ import numpy as np; import pandas as pd
 from sklearn.feature_selection import mutual_info_classif
 from skrebate import ReliefF
 
+from scipy.stats import ks_2samp
+
 from ITMO_FS.filters.multivariate import JMI, MRI
 
 from laplacian import laplacian_score; from gini import gini_index
@@ -88,8 +90,17 @@ def distance_corr_ranking(X, y):
     return scores.sort_values(ascending = False).index.tolist()
 
 
+def ks_ranking(X, y):
+    y = np.asarray(y).ravel()
+    
+    scores = pd.Series([ks_2samp(X.iloc[:, j].to_numpy()[y == 1], X.iloc[:, j].to_numpy()[y == 0]).statistic
+                        for j in range(X.shape[1])], index=X.columns)
+    
+    return scores.sort_values(ascending = False, kind = "mergesort").index.tolist()
+
+
 def compute_ground_truth(X, y):
-    methods = {"Distance Correlation": distance_corr_ranking, "MI": mutual_info_ranking, "Laplacian Score": laplacian_score_ranking,
+    methods = {"Distance Correlation": distance_corr_ranking, "MI": mutual_info_ranking, "KS": ks_ranking,
         "ReliefF": reliefF_ranking, "Gini Index": gini_index_ranking, "JMI": jmi_ranking, "MRI": mri_ranking
     }
 
