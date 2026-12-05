@@ -210,3 +210,11 @@ def construct_metadata(conf, table_name = "metadata"):
             metadata.add_column(cat_col, sdtype = 'categorical')
 
     return metadata
+
+
+def seed_sdv(synthesizer, seed):
+    synthesizer._set_random_state(seed)
+
+
+class BudgetExhausted(Exception):
+    pass
