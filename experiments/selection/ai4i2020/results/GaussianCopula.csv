@@ -1,11 +1,11 @@
-data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc
-./selection/ai4i2020/datasets/GaussianCopula/1.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/2.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/3.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/4.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/5.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/6.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/7.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/8.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/9.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
-./selection/ai4i2020/datasets/GaussianCopula/10.csv,0.7333,1,9981,13499,0.9427,0.9676,0.9726,0.9618,0.9512,0.9913,0.991,0.9338,0.9655
+data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
+./selection/ai4i2020/datasets/GaussianCopula/1.csv,0.7333,2,9981,13499,0.9805,0.975,0.964,0.9711,0.9784,0.995,0.9922,0.9492,0.9754,0.9524
+./selection/ai4i2020/datasets/GaussianCopula/2.csv,0.7333,2,9981,13499,0.9788,0.9754,0.9644,0.9715,0.9788,0.9954,0.9928,0.9499,0.9758,0.873
+./selection/ai4i2020/datasets/GaussianCopula/3.csv,0.7333,2,9981,13499,0.9797,0.9739,0.9568,0.9701,0.984,0.995,0.9927,0.9474,0.9752,0.873
+./selection/ai4i2020/datasets/GaussianCopula/4.csv,0.7333,2,9981,13499,0.9783,0.9733,0.9604,0.9693,0.9784,0.9949,0.992,0.9459,0.974,0.873
+./selection/ai4i2020/datasets/GaussianCopula/5.csv,0.7333,2,9981,13499,0.9782,0.9713,0.9558,0.9671,0.9788,0.9941,0.9916,0.942,0.9722,0.873
+./selection/ai4i2020/datasets/GaussianCopula/6.csv,0.7333,2,9981,13499,0.9787,0.9767,0.9702,0.9729,0.9758,0.9954,0.9927,0.9525,0.9766,0.873
+./selection/ai4i2020/datasets/GaussianCopula/7.csv,0.7333,2,9981,13499,0.9805,0.9759,0.964,0.9722,0.9806,0.9951,0.9926,0.9511,0.9765,0.873
+./selection/ai4i2020/datasets/GaussianCopula/8.csv,0.7333,2,9981,13499,0.9793,0.9728,0.9591,0.9686,0.9784,0.9949,0.9924,0.9448,0.9735,0.873
+./selection/ai4i2020/datasets/GaussianCopula/9.csv,0.7333,2,9981,13499,0.9801,0.9772,0.9659,0.9737,0.9818,0.9952,0.9929,0.9538,0.9778,0.873
+./selection/ai4i2020/datasets/GaussianCopula/10.csv,0.7333,2,9981,13499,0.9802,0.9735,0.9565,0.9699,0.9844,0.9948,0.9918,0.9472,0.9749,0.9524

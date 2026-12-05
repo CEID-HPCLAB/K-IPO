@@ -1,0 +1,7 @@
+shap,sofi,GAMINet
+safety,safety,buying
+buying,lug_boot,maint
+lug_boot,buying,doors
+maint,persons,persons
+doors,maint,lug_boot
+persons,doors,safety

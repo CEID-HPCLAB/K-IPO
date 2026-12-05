@@ -1,0 +1,15 @@
+shap,sofi,GAMINet
+coefficient6,coefficient3,coefficient6
+coefficient1,coefficient6,coefficient3
+coefficient7,coefficient1,coefficient1
+coefficient3,coefficient9,coefficient8
+utterance,utterance,coefficient9
+coefficient9,coefficient12,utterance
+coefficient2,coefficient8,coefficient12
+coefficient10,coefficient2,coefficient5
+coefficient8,coefficient7,coefficient2
+coefficient4,coefficient10,coefficient7
+coefficient5,coefficient5,coefficient4
+coefficient12,coefficient11,coefficient11
+frame,coefficient4,coefficient10
+coefficient11,frame,frame

@@ -1,0 +1,6 @@
+shap,sofi,GAMINet
+Mean_NIR,Mean_R,Mean_NIR
+Mean_R,Mean_NIR,Mean_R
+Mean_G,SD_Plan,Mean_G
+GLCM_Pan,Mean_G,GLCM_Pan
+SD_Plan,GLCM_Pan,SD_Plan

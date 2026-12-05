@@ -1,0 +1,16 @@
+shap,sofi,GAMINet
+nbumps2,nbumps2,maxenergy
+nbumps4,maxenergy,nbumps2
+nbumps5,genergy,energy
+maxenergy,nbumps3,nbumps5
+nbumps3,nbumps4,nbumps4
+nbumps,energy,nbumps3
+energy,shift,shift
+genergy,nbumps5,genergy
+gpuls,gdenergy,nbumps
+shift,gpuls,gpuls
+gdenergy,nbumps,gdpuls
+gdpuls,ghazard,gdenergy
+seismic,gdpuls,ghazard
+seismoacoustic,seismoacoustic,seismic
+ghazard,seismic,seismoacoustic

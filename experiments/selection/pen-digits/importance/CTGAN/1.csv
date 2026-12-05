@@ -1,0 +1,17 @@
+shap,sofi,GAMINet
+feature16,feature10,feature11
+feature14,feature11,feature16
+feature8,feature5,feature9
+feature15,feature14,feature3
+feature11,feature6,feature14
+feature3,feature2,feature12
+feature9,feature13,feature1
+feature2,feature7,feature5
+feature7,feature12,feature13
+feature4,feature16,feature7
+feature6,feature3,feature10
+feature13,feature4,feature15
+feature10,feature15,feature4
+feature12,feature8,feature8
+feature5,feature9,feature6
+feature1,feature1,feature2

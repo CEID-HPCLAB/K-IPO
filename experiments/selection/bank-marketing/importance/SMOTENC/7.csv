@@ -1,0 +1,17 @@
+shap,sofi,GAMINet
+duration,duration,duration
+contact,contact,contact
+housing,previous,poutcome
+balance,education,previous
+previous,balance,month
+campaign,loan,pdays
+pdays,housing,education
+month,day,job
+loan,campaign,balance
+age,marital,loan
+poutcome,poutcome,age
+day,job,campaign
+job,default,housing
+education,month,default
+marital,pdays,day
+default,age,marital

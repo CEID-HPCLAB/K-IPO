@@ -1,11 +1,11 @@
-data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc
-./selection/churn/datasets/GaussianCopula/1.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/2.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/3.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/4.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/5.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/6.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/7.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/8.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/9.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
-./selection/churn/datasets/GaussianCopula/10.csv,0.7895,1,4722,6009,0.7081,0.8927,0.891,0.8695,0.8505,0.9386,0.939,0.7801,0.8874
+data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
+./selection/churn/datasets/GaussianCopula/1.csv,0.7158,1,4722,6009,0.7009,0.8939,0.8839,0.8743,0.865,0.9405,0.9408,0.7828,0.8903,0.5
+./selection/churn/datasets/GaussianCopula/2.csv,0.7053,1,4722,6009,0.7073,0.8918,0.8926,0.8672,0.8456,0.9369,0.9362,0.7787,0.8861,0.5179
+./selection/churn/datasets/GaussianCopula/3.csv,0.7053,1,4722,6009,0.7025,0.8906,0.8971,0.866,0.8379,0.9396,0.9384,0.7757,0.884,0.5119
+./selection/churn/datasets/GaussianCopula/4.csv,0.7053,1,4722,6009,0.7017,0.9002,0.8992,0.8794,0.8612,0.9483,0.9474,0.7954,0.8953,0.4881
+./selection/churn/datasets/GaussianCopula/5.csv,0.7158,1,4722,6009,0.7021,0.9018,0.9081,0.8791,0.8544,0.9463,0.9439,0.7994,0.8959,0.494
+./selection/churn/datasets/GaussianCopula/6.csv,0.7474,1,4722,6009,0.714,0.8856,0.9002,0.8576,0.8204,0.9355,0.934,0.7658,0.8774,0.4702
+./selection/churn/datasets/GaussianCopula/7.csv,0.7579,1,4722,6009,0.7156,0.8989,0.9063,0.8751,0.8485,0.9464,0.9455,0.7934,0.8926,0.4762
+./selection/churn/datasets/GaussianCopula/8.csv,0.7684,1,4722,6009,0.7031,0.8927,0.9158,0.8661,0.8223,0.936,0.9354,0.7808,0.8839,0.4643
+./selection/churn/datasets/GaussianCopula/9.csv,0.7368,1,4722,6009,0.6996,0.8948,0.8917,0.8722,0.8553,0.9432,0.9412,0.7846,0.8898,0.4702
+./selection/churn/datasets/GaussianCopula/10.csv,0.7053,1,4722,6009,0.711,0.8918,0.8788,0.8733,0.868,0.9396,0.9388,0.779,0.8889,0.4762

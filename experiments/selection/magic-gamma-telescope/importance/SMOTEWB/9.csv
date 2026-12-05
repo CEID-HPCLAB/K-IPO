@@ -1,0 +1,11 @@
+shap,sofi,GAMINet
+fAlpha,fSize,fSize
+fLength,fAlpha,fAlpha
+fSize,fLength,fLength
+fWidth,fConc,fWidth
+fM3Long,fWidth,fConc
+fConc,fM3Long,fM3Long
+fDist,fConc1,fDist
+fConc1,fDist,fConc1
+fAsym,fAsym,fAsym
+fM3Trans,fM3Trans,fM3Trans

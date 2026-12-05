@@ -1,0 +1,9 @@
+shap,sofi,GAMINet
+Shell weight,Whole weight,Shell weight
+Diameter,Diameter,Diameter
+Whole weight,Shell weight,Shucked weight
+Viscera weight,Length,Whole weight
+Shucked weight,Viscera weight,Length
+Length,Sex,Height
+Height,Height,Viscera weight
+Sex,Shucked weight,Sex

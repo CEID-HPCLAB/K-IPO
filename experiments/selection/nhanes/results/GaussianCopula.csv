@@ -1,11 +1,11 @@
-data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc
-./selection/nhanes/datasets/GaussianCopula/1.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/2.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/3.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/4.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/5.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/6.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/7.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/8.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/9.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
-./selection/nhanes/datasets/GaussianCopula/10.csv,0.9048,1,2105,2679,0.8647,0.9366,0.9644,0.9232,0.887,0.9605,0.9663,0.8726,0.9304
+data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
+./selection/nhanes/datasets/GaussianCopula/1.csv,0.8095,1,2105,2679,0.8539,0.9347,0.9489,0.922,0.8978,0.9596,0.9662,0.8677,0.9301,0.5595
+./selection/nhanes/datasets/GaussianCopula/2.csv,0.9048,1,2105,2679,0.8423,0.9356,0.9582,0.9223,0.8891,0.9589,0.9655,0.8694,0.9299,0.5595
+./selection/nhanes/datasets/GaussianCopula/3.csv,0.8095,1,2105,2679,0.8488,0.93,0.9462,0.9163,0.8891,0.9607,0.9659,0.8582,0.925,0.5833
+./selection/nhanes/datasets/GaussianCopula/4.csv,0.9048,1,2105,2679,0.8488,0.9431,0.9926,0.9295,0.8739,0.9595,0.9664,0.8871,0.9345,0.5595
+./selection/nhanes/datasets/GaussianCopula/5.csv,0.8095,1,2105,2679,0.8413,0.9403,0.974,0.9271,0.8848,0.9592,0.9658,0.8798,0.9334,0.5595
+./selection/nhanes/datasets/GaussianCopula/6.csv,0.7143,1,2105,2679,0.8502,0.9394,0.9808,0.9254,0.8761,0.9583,0.9657,0.8787,0.9315,0.6071
+./selection/nhanes/datasets/GaussianCopula/7.csv,0.9048,1,2105,2679,0.8497,0.9366,0.9673,0.9227,0.8826,0.9604,0.9664,0.8721,0.9299,0.5595
+./selection/nhanes/datasets/GaussianCopula/8.csv,0.8095,1,2105,2679,0.8469,0.9394,0.967,0.9264,0.8891,0.9579,0.9654,0.8773,0.9331,0.5595
+./selection/nhanes/datasets/GaussianCopula/9.csv,0.9048,1,2105,2679,0.8413,0.9375,0.9828,0.9227,0.8696,0.9584,0.9656,0.8752,0.9291,0.5595
+./selection/nhanes/datasets/GaussianCopula/10.csv,0.8095,1,2105,2679,0.8549,0.9291,0.9448,0.9153,0.8891,0.9562,0.9638,0.8567,0.9241,0.5833

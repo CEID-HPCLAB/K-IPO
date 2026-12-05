@@ -1,0 +1,11 @@
+data_path,kendall_tau,topk_ordering,total_samples_before,total_samples_after,separability(1 - N3),Accuracy,Precision,F1,Recall,ROC_AUC,PR_AUC,MCC,BalancedAcc,topk_features_overlap
+./selection/bank32nh/datasets/GaussianCopula/1.csv,0.7218,1,6213,7908,0.7245,0.8932,0.884,0.8747,0.8658,0.9472,0.9357,0.7819,0.8897,0.3492
+./selection/bank32nh/datasets/GaussianCopula/2.csv,0.7016,1,6213,7908,0.6985,0.8869,0.86,0.8729,0.8894,0.95,0.9386,0.7737,0.8872,0.4127
+./selection/bank32nh/datasets/GaussianCopula/3.csv,0.7016,1,6213,7908,0.712,0.8834,0.8678,0.8644,0.8614,0.9432,0.9343,0.7623,0.8806,0.4127
+./selection/bank32nh/datasets/GaussianCopula/4.csv,0.7016,1,6213,7908,0.7284,0.8884,0.8734,0.8707,0.8687,0.9477,0.9388,0.7731,0.886,0.4286
+./selection/bank32nh/datasets/GaussianCopula/5.csv,0.7016,1,6213,7908,0.7148,0.8916,0.8892,0.8712,0.854,0.9474,0.9385,0.7782,0.8869,0.3492
+./selection/bank32nh/datasets/GaussianCopula/6.csv,0.7056,1,6213,7908,0.7284,0.8957,0.8707,0.8833,0.9004,0.9527,0.9445,0.7926,0.8963,0.3492
+./selection/bank32nh/datasets/GaussianCopula/7.csv,0.7097,1,6213,7908,0.6954,0.8774,0.8444,0.864,0.8879,0.9409,0.9287,0.7558,0.8787,0.3651
+./selection/bank32nh/datasets/GaussianCopula/8.csv,0.7097,2,6213,7908,0.7172,0.8887,0.8708,0.8711,0.8717,0.9463,0.9391,0.7734,0.8866,0.381
+./selection/bank32nh/datasets/GaussianCopula/9.csv,0.7097,2,6213,7908,0.6799,0.8774,0.8569,0.8576,0.8584,0.9379,0.9246,0.75,0.875,0.3651
+./selection/bank32nh/datasets/GaussianCopula/10.csv,0.7137,4,6213,7908,0.6966,0.8992,0.8865,0.8841,0.8842,0.9554,0.9451,0.7967,0.8973,0.3651
