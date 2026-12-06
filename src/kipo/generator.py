@@ -62,8 +62,9 @@ def generate_data_pool(generator, X_train, y_train, chunk_size, kipo = True, **g
         
         case "gaussiancopula":
             seed = gen_args.pop("random_state", None)
+            
             if seed is None:
-                seed = int(np.random.default_rng().integers(2**31 - 1))
+                seed = np.random.default_rng(int(time())).integers(0, 2**31 - 1).item()
 
             (gen := GaussianCopulaSynthesizer(**gen_args)).fit(X_train[y_train[y_train.columns[0]] == 1])
             seed_sdv(gen, seed)
