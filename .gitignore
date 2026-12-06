@@ -8,3 +8,10 @@ merge.py
 depr/*
 check*.py
 build/*
+experiments/sofi_corr*
+experiments/recalc_*
+experiments/*mixed.py
+build_*
+datasets/*
+compute_win*.py
+fixed_tau*_anova.py
