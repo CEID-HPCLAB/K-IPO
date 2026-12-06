@@ -39,6 +39,18 @@ def work(index, model_name, kipo_X_train_aug, kipo_X_test_aug, kipo_y_train_aug,
     return pred_metrics, xai_metrics
 
 
+def is_nominal(col): 
+    if isinstance(col, str):
+        return True
+    
+    if "order" in col:           
+        return not col["order"]
+    
+    opts = next(iter(col.values()))       
+    
+    return not (opts or {}).get("order") if isinstance(opts, dict) else not opts
+
+
 def main():
     
     console = Console() 
@@ -66,6 +78,8 @@ def main():
         conf = yaml.safe_load(f)
 
     cat_cols = [list(col.keys())[0] for col in conf.get("cat_cols", [])]; num_cols = conf.get("num_cols", [])
+
+    nominal_cols = [col if isinstance(col, str) else next(iter(col)) for col in conf.get("cat_cols") or [] if is_nominal(col)]
     
     if not bool(cat_cols) and "SMOTENC" == GENERATOR:
         raise ValueError("SMOTENC can't support datasets with only numerical features")
@@ -103,6 +117,11 @@ def main():
     
     X, pipeline = preprocessing(X, conf); num_features = X.shape[1]
 
+    if nominal_cols:
+        nominal_idx = [X.columns.get_loc(c) for c in nominal_cols]
+    else:
+        nominal_idx = None; nominal_cols = None
+
     print(f"[INFO] number of input features: {num_features} | majority class samples: {majority_count} ({majority_pct:.1f}%) | " f"minority class samples: {minority_count} ({minority_pct:.1f}%) | "
           f"imbalance ratio (minority/majority): {imbalance_ratio:.3f} | desired balance ratio: {BALANCE_RATIO}")
     
@@ -126,11 +145,11 @@ def main():
 
     kipo = KIPO(num_features, tau_threshold = TAU_THRESHOLD, topk_ordering = TOPK_ORDERING, topk_overlap = TOPK_OVERLAP)
 
-    kipo_X_aug, kipo_y_aug, info = kipo.select(X_train, y_train, X_test, y_test, ratio = BALANCE_RATIO,
+    kipo_X_aug, kipo_y_aug, info = kipo.select(X_train, y_train, X_test, y_test, ratio = BALANCE_RATIO, nominal_cols = nominal_cols,
                                             generator = gen_conf["method"], preprocessing = pipeline, **gen_conf["params"])
     
-    kipo_imp = compute_importance(X_train = kipo_X_aug, y_train = kipo_y_aug.values.ravel(),
-                                    num_cols = num_cols, cat_cols = cat_cols, preprocessing = pipeline, mode = "f-score_ANOVA")
+    kipo_imp = compute_importance(X_train = kipo_X_aug, y_train = kipo_y_aug.values.ravel(), nominal_cols = nominal_idx,
+                                    num_cols = num_cols, cat_cols = cat_cols, preprocessing = pipeline, score = "f-score_ANOVA")
     
 
     print("[INFO] K-IPO augmentation completed")
