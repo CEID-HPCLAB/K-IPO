@@ -1,0 +1,8 @@
+shap,sofi,GAMINet
+Airline,Airline,Airline
+Time,DayOfWeek,Time
+Length,Length,AirportTo
+AirportTo,Time,Length
+Flight,AirportTo,Flight
+AirportFrom,Flight,DayOfWeek
+DayOfWeek,AirportFrom,AirportFrom

@@ -1,0 +1,11 @@
+shap,sofi,GAMINet
+age,products_number,products_number
+products_number,age,age
+country,credit_card,country
+active_member,gender,active_member
+balance,balance,gender
+gender,credit_score,balance
+tenure,tenure,estimated_salary
+estimated_salary,estimated_salary,credit_score
+credit_score,country,tenure
+credit_card,active_member,credit_card
