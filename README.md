@@ -190,11 +190,13 @@ Using the [`heatmap.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experime
 python ./experiments/heatmap.py 
 ```
 
-The [`evaluation.ipynb`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/evaluation.ipynb) notebook can be used to generate **Tables 5, 6**, and **9** (Friedman test results) and **Figure 5** (critical difference diagrams) reported in the manuscript.
+The [`evaluation.ipynb`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/evaluation.ipynb) notebook can be used to generate **Tables 3, 5, 6, 7, 9,** and **10** and **Figure 6** (critical difference diagrams) reported in the manuscript.
 
 > [!NOTE]
-> The [`f-score_anova.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/f-score_anova.py) and [`perftime_analysis.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/perftime_analysis.py) scripts can be used to generate the Figures 2 and 4 of the manuscript, respectively. 
+> The [`f-score_anova.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/f-score_anova.py), [`minority_distribution.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/minority_distribution.py), [`perftime_analysis.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/perftime_analysis.py), and  [`agreement.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/agreement.py) scripts can be used to generate the Figures 2, 4, 5, and 7 of the manuscript, respectively. 
 
+> [!NOTE]
+> The [`fixed_threshold.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/fixed_threshold.py), [`ground_truth.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/ground_truth.py), [`comparison.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/comparison.py), [`reference_fidelity.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/reference_fidelity.py), [`agreement.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/agreement.py), and [`simulation.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/simulation.py) scripts reproduce Tables 3, 9, and 10; Table 12; Tables 13 and 14; Table 15; Table 16; and Table A.18 of the manuscript, respectively.
 
 ## File Structure
 
@@ -203,6 +205,22 @@ The [`evaluation.ipynb`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experime
     - [`data/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/datasets/data): Raw imbalanced datasets
     - [`download.sh`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/datasets/download.sh):  Script for downloading the datasets and their corresponding `YAML` configuration files
 - [`experiments/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments): Experiments folder
+    - [`controlled/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/controlled): Controlled simulations against known feature relevance
+        - [`results/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/controlled/results): Results of the controlled simulations
+            - [`comparison/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/controlled/results/comparison): Comparison of K-IPO with unconstrained oversampling per scenario and seed (in total: 50)
+            - [`figures/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/controlled/results/figures): Figure 7 from the manuscript
+                - [`pdf/comparison.pdf`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/results/figures/pdf/comparison.pdf): .pdf format
+                - [`png/comparison.png`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/results/figures/png/comparison.png): .png format
+            - [`comparison.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/results/comparison.csv): Comparison of K-IPO with unconstrained oversampling for all scenarios, seeds, generators and models
+            - [`ground_truth.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/results/ground_truth.csv): Ground-truth feature relevance per scenario (Table 12 from the manuscript)
+            - [`raw.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/results/raw.csv): Feature importance agreement without oversampling
+            - [`reference_fidelity.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/results/reference_fidelity.csv): Fidelity of the reference importance estimators per scenario and seed
+        - [`agreement.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/agreement.py): Generates Figure 7 from the manuscript
+        - [`comparison.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/comparison.py): Comparison of K-IPO with unconstrained oversampling (Tables 13 and 14 from the manuscript)
+        - [`ground_truth.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/ground_truth.py): Ground-truth feature relevance (Table 12 from the manuscript)
+        - [`raw.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/raw.py): Feature importance agreement without oversampling
+        - [`reference_fidelity.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/reference_fidelity.py): Fidelity of the reference importance estimators (Table 15 from the manuscript)
+        - [`utils.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/controlled/utils.py): Helper functions for the controlled simulations
     - [`evaluation/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/evaluation): Augmented datasets and evaluation results per dataset (in total: 20)
         - [`abalone/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/evaluation/abalone): Results for abalone dataset
             - [`datasets/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/evaluation/abalone/datasets): Augmented datasets 
@@ -234,15 +252,31 @@ The [`evaluation.ipynb`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experime
         - [`png/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/external/png): .png format, DPI: 1200
             - [`f-score_anova.png`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/external/png/f-score_anova.png): Figure 2 from the manuscript
             - [`runtime.png`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/external/png/runtime.png): Figure 4 from the manuscript
+    - [`fixed_threshold/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/fixed_threshold): Fixed vs. dataset-specific top-k threshold
+        - [`table3.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/fixed_threshold/table3.csv): Table 3 from the manuscript
+        - [`table9.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/fixed_threshold/table9.csv): Table 9 from the manuscript
+        - [`table10.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/fixed_threshold/table10.csv): Table 10 from the manuscript
+    - [`minority_coverage/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/minority_coverage): Distribution and coverage of the generated minority samples
+        - [`figures/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/minority_coverage/figures): Figure 4 from the manuscript
+            - [`minority_distribution.pdf`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/minority_coverage/figures/minority_distribution.pdf): .pdf format
+            - [`minority_distribution.png`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/minority_coverage/figures/minority_distribution.png): .png format
+        - [`results.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/minority_coverage/results.csv): Distance to closest record, sample types and coverage per dataset, method and run
+    - [`nominal_encoding/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/nominal_encoding): Effect of nominal feature encoding on feature importance
+        - [`sensitivity.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/nominal_encoding/sensitivity.csv): Sensitivity of the ANOVA F-scores to the integer coding of nominal features
+        - [`simulation.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/nominal_encoding/simulation.csv): Simulation of the importance estimators for nominal features (Table A.18 from the manuscript)
     - [`performance_analysis/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/performance_analysis): Reported execution times of the evaluated generators for data generation
         - [`abalone/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/performance_analysis/abalone): Runtime results for abalone dataset
             - [`CTGAN.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/performance_analysis/abalone/CTGAN.csv): Detailed runtime results for CTGAN
-            - [`GaussianCopula.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/performance_analysis/abalone/GaussianCopula.csv): Detailed runtime results for CTGAN
+            - [`GaussianCopula.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/performance_analysis/abalone/GaussianCopula.csv): Detailed runtime results for GaussianCopula
             - [`K-IPO.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/performance_analysis/abalone/K-IPO.csv): Detailed runtime results for K-IPO
             - [`SMOTENC.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/performance_analysis/abalone/SMOTENC.csv): Detailed runtime results for SMOTENC
             - [`TabDDPM.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/performance_analysis/abalone/TabDDPM.csv): Detailed runtime results for TabDDPM
             - [`TVAE.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/performance_analysis/abalone/TVAE.csv): Detailed runtime results for TVAE
         - *(The same pattern is repeated for each of the 20 datasets)*
+    - [`quantitative_comparison/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/quantitative_comparison): K-IPO search statistics per dataset and backbone generator (acceptance rate, pool generations, total evaluations)
+        - [`abalone/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/quantitative_comparison/abalone): Search statistics for abalone dataset
+            - [`CTGAN.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/quantitative_comparison/abalone/CTGAN.csv): Search statistics with CTGAN as backbone generator
+        - *(The same pattern is repeated for each of the 20 datasets and for each generator that satisfied the Kendall's $\tau$ threshold)*
     - [`selection/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/selection): Augmented datasets and evaluation results for selecting the K-IPO backbone generator (in total: 20)
         - [`abalone/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/selection/abalone): Results for abalone dataset
             - [`datasets/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/selection/abalone/datasets): Augmented datasets 
@@ -255,7 +289,7 @@ The [`evaluation.ipynb`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experime
                 - [`CTGAN.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/selection/abalone/results/CTGAN.csv): Detailed results for the ten CTGAN augmented datasets
                 - [`GaussianCopula.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/selection/abalone/results/GaussianCopula.csv): Detailed results for the ten GaussianCopula augmented datasets
                 - [`SMOTENC.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/selection/abalone/results/SMOTENC.csv): Detailed results for the ten SMOTENC augmented datasets
-                - `TabDDPM.csv`: Detailed runtime results for the ten TabDDPM augmented datasets (for the `abalone` dataset, TabDDPM failed to satisfy the required Kendall's $\tau$ threshold of 0.7)
+                - `TabDDPM.csv`: Detailed results for the ten TabDDPM augmented datasets (for the `abalone` dataset, TabDDPM failed to satisfy the required Kendall's $\tau$ threshold of 0.7)
                 - [`TVAE.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/selection/abalone/results/TVAE.csv): Detailed results for the ten TVAE augmented datasets
         - *(The same pattern is repeated for each of the 20 datasets)*
     - [`sensitivity_analysis/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/experiments/sensitivity_analysis): Sensitivity analysis of K-IPO on the evaluated datasets
@@ -299,19 +333,28 @@ The [`evaluation.ipynb`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experime
         - [`config.yml`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/tab-ddpm/config.yml): [TabDDPM](https://github.com/yandex-research/tab-ddpm) experiment configuration file
         - [`requirements.txt`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/tab-ddpm/requirements.txt): Additional Python dependencies required for executing the [TabDDPM](https://github.com/yandex-research/tab-ddpm) pipeline
         - [`setup.sh`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/tab-ddpm/setup.sh): Environment setup script for [TabDDPM](https://github.com/yandex-research/tab-ddpm)
+    - [`agreement.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/agreement.py): Agreement of the benchmark reference rankings with the K-IPO reference (Table 16 from the manuscript)
     - [`config.yml`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/config.yml): Experiments configuration file
+    - [`coverage_report.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/coverage_report.py): Distance to closest record, sample types and coverage of the generated minority samples
     - [`eval.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/eval.py): Evaluation of augmented datasets (both predictive capabilites and top-K overlap)
     - [`eval.sh`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/eval.sh): Script for running the three stages of the experimental evaluation
+    - [`eval_raw.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/eval_raw.py): Evaluation of the raw (non-augmented) datasets (both predictive capabilites and Kendall's $\tau$)
     - [`evaluation.ipynb`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/evaluation.ipynb): Notebook for generating Tables 5, 6, and 9 and Figure 5 reported in the manuscript
     - [`f-score_anova.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/f-score_anova.py): Generates Figure 2 from the manuscript
+    - [`fixed_threshold.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/fixed_threshold.py): Fixed vs. dataset-specific top-K threshold (Tables 3, 9 and 10 from the manuscript)
     - [`generator.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/generator.py): Generation of augmented datasets
     - [`heatmap.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/heatmap.py): Generation of heatmaps (Figure 5 from the manuscript)
     - [`imbalance.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/imbalance.py): Converts a balanced dataset into an imbalanced one
+    - [`ktau_raw.csv`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/ktau_raw.csv): Kendall's $\tau$ of the raw datasets per XAI method (SHAP, SOFI, GAMINet)
+    - [`minority_distribution.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/minority_distribution.py): Generates Figure 4 from the manuscript
     - [`perftime_analysis.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/perftime_analysis.py): Generates Figure 4 from the manuscript
+    - [`sensitivity.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/sensitivity.py): Sensitivity of the ANOVA F-scores to the integer coding of nominal features
+    - [`simulation.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/simulation.py): Simulation of the importance estimators for nominal features (Table A.18 from the manuscript)
     - [`topk_features.yml`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/topk_features.yml): Number of top features per dataset (>= 90% cumulative ANOVA F-score)
+    - [`topk_features_old.yml`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/topk_features_old.yml): Number of top features per dataset of the original submission
     - [`utils.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/experiments/utils.py): Helper functions for running experiments
 - [`ground_truth/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/ground_truth): Ground truth for the evaluated datasets
-  -  [`data/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/ground_truth/data): Feature importance rankings for the evaluated datasets
+  -  [`data/`](https://github.com/CEID-HPCLAB/K-IPO/tree/main/ground_truth/data): Feature importance rankings for the evaluated datasets (`<dataset>_old.csv`: rankings of the original submission)
   -  [`extract.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/ground_truth/extract.py): Ground truth computation using the seven supported methods
   -  [`extract.sh`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/ground_truth/extract.sh): Script for generating the ground-truth feature importance rankings for the 20 evaluated datasets
   -  [`gini.py`](https://github.com/CEID-HPCLAB/K-IPO/blob/main/ground_truth/gini.py): Script for computing the Gini index (ACK: [scikit-feature](https://github.com/jundongl/scikit-feature))
