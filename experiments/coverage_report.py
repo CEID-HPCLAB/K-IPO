@@ -13,7 +13,7 @@ from utils import list_datasets, list_methods, list_runs, load_original, load_sy
 warnings.filterwarnings("ignore")
 
 CURRENT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(CURRENT, "coverage")
+OUT = os.path.join(CURRENT, "minority_coverage")
 
 K = 5
 B = 5

@@ -12,7 +12,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 
 CURRENT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(CURRENT, "coverage")
+OUT = os.path.join(CURRENT, "minority_coverage")
 FIG = os.path.join(OUT, "figures")
 
 TYPES = ["safe", "borderline", "rare", "outlier"]
