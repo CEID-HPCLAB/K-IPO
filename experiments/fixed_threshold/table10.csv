@@ -1,0 +1,9 @@
+metric,fixed_kipo,fixed_best_baseline,fixed_best_rank,fixed_friedman_p,specific_kipo,specific_best_baseline,specific_best_rank,specific_friedman_p
+BalancedAcc,3.0,CTGAN,2.95,0.0554,2.275,CTGAN,3.1,0.004
+F1,2.95,CTGAN,2.9,0.0376,2.375,CTGAN,3.05,0.005
+MCC,2.95,CTGAN,2.9,0.0579,2.425,CTGAN,3.05,0.0116
+PredictiveScore,3.1,CTGAN,2.85,0.1058,2.575,CTGAN,2.9,0.0215
+Interpretability,2.55,SMOTE,2.7,0.0131,1.65,SMOTE,3.15,0.0
+kendall_tau,1.675,GaussianCopula,2.375,0.0,1.125,GaussianCopula,2.625,0.0
+separability(1-N3),1.475,SMOTE,2.025,0.0,1.45,SMOTE,2.025,0.0
+H,2.525,SMOTE,2.725,0.0165,1.525,SMOTE,3.225,0.0
