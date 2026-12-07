@@ -1,0 +1,9 @@
+dataset,k,tau_min,tau_median,tau_ge_tau0,topk_kept
+abalone,6,1.00,1.00,1.00,1.00
+airlines,5,-0.33,0.52,0.25,0.29
+bank-customer-churn-prediction,4,0.87,0.87,1.00,0.35
+bank-marketing,5,0.58,0.77,0.91,0.29
+churn,7,0.98,0.99,1.00,1.00
+online-shoppers-purchasing-intention,6,0.88,0.97,1.00,0.95
+rl,5,0.55,0.76,0.64,0.27
+seismic-bumps,10,0.98,1.00,1.00,1.00
