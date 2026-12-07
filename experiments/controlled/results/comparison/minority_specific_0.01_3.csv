@@ -1,0 +1,13 @@
+condition,model,seed,generator,arm,tau,tv
+minority_specific_0.01,rf,3,smotenc,unconstrained,0.6666666666666669,0.26488208319518586
+minority_specific_0.01,rf,3,smotenc,kipo,0.6666666666666669,0.20580263060012885
+minority_specific_0.01,rf,3,smotewb,unconstrained,1.0,0.2065559409696649
+minority_specific_0.01,rf,3,smotewb,kipo,1.0,0.21588024105543407
+minority_specific_0.01,rf,3,gaussian_copula,unconstrained,1.0,0.14639715226266575
+minority_specific_0.01,rf,3,gaussian_copula,kipo,1.0,0.15242232959754917
+minority_specific_0.01,rf,3,ctgan,unconstrained,1.0,0.4097598253947368
+minority_specific_0.01,rf,3,ctgan,kipo,1.0,0.21588024105543407
+minority_specific_0.01,rf,3,tvae,unconstrained,0.6666666666666669,0.24200802416701625
+minority_specific_0.01,rf,3,tvae,kipo,0.6666666666666669,0.1817978024798995
+minority_specific_0.01,rf,3,tabddpm,unconstrained,0.6666666666666669,0.4258248250542325
+minority_specific_0.01,rf,3,tabddpm,kipo,1.0,0.20989208144547317

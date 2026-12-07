@@ -1,0 +1,13 @@
+condition,model,seed,generator,arm,tau,tv
+categorical_0.01,mlp,2,smotenc,unconstrained,1.0,0.19019480747583709
+categorical_0.01,mlp,2,smotenc,kipo,1.0,0.14055739097723235
+categorical_0.01,mlp,2,smotewb,unconstrained,1.0,0.1280340935529668
+categorical_0.01,mlp,2,smotewb,kipo,1.0,0.14055739097723235
+categorical_0.01,mlp,2,gaussian_copula,unconstrained,1.0,0.1608059493914792
+categorical_0.01,mlp,2,gaussian_copula,kipo,1.0,0.1452981368711116
+categorical_0.01,mlp,2,ctgan,unconstrained,1.0,0.20738250416085932
+categorical_0.01,mlp,2,ctgan,kipo,1.0,0.16029550855776045
+categorical_0.01,mlp,2,tvae,unconstrained,1.0,0.21696320719771645
+categorical_0.01,mlp,2,tvae,kipo,1.0,0.14055739097723235
+categorical_0.01,mlp,2,tabddpm,unconstrained,1.0,0.2501842123650699
+categorical_0.01,mlp,2,tabddpm,kipo,1.0,0.1669104988591572
