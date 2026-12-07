@@ -1,5 +1,7 @@
 from kipo.importance import compute_importance
 
+from kipo.utils import load_data, preprocessing, encode_target, extract_target_var, init_preprocessing_pipeline
+
 import pandas as pd; import numpy as np; import os
 from sklearn.metrics import (f1_score, roc_auc_score, average_precision_score, 
                              matthews_corrcoef, balanced_accuracy_score, accuracy_score, 
@@ -650,3 +652,138 @@ def shap_importance(X, y, est, seed = None, test_size = 0.2):
         shap_vals = shap_vals[:, :, 1]
     
     return pd.Series(np.abs(shap_vals).mean(0), index = X.columns if isinstance(X, pd.DataFrame) else range(X.shape[1]))
+
+
+def load_config(ds):
+    config_path = Path(__file__).parent.parent / "datasets" / "config" / f"{ds}.yml"
+    
+    with open(config_path) as f:
+        return yaml.safe_load(f)
+
+
+def prepared(ds):
+    SPLIT_SEED, TRAIN_RATIO = 256, 0.8
+
+    conf = load_config(ds)
+
+    data_path = Path(__file__).parent.parent / "datasets" / "data" / f"{ds}.csv"
+
+    data = load_data(str(data_path), conf)
+    
+    X, y = extract_target_var(data, conf)
+    y = encode_target(y, conf)
+
+    Xtr, Xte, ytr, yte = train_test_split(X, y, train_size = TRAIN_RATIO, random_state = SPLIT_SEED, stratify = y)
+
+    Xall = pd.concat([Xtr, Xte], ignore_index = True)
+    yall = pd.concat([ytr, yte], ignore_index = True)
+    Xall, _ = preprocessing(Xall, conf)
+
+    Xtr = Xall.iloc[:len(Xtr)].reset_index(drop = True)
+    ytr = ytr.reset_index(drop = True)
+
+    return conf, Xall, yall, Xtr, ytr
+
+
+def list_datasets():
+    eval_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evaluation")
+    
+    return sorted(d for d in os.listdir(eval_path) if d != "results" and os.path.isdir(os.path.join(eval_path, d, "datasets")))
+
+
+def list_methods(ds):
+    eval_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evaluation")
+    
+    return sorted(os.listdir(os.path.join(eval_path, ds, "datasets")))
+
+
+def list_runs(ds, method):
+    eval_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evaluation")
+
+    return sorted(int(f[:-4]) for f in os.listdir(os.path.join(eval_path, ds, "datasets", method)) if f.endswith(".csv"))
+
+
+def load_original(ds):
+    TRAIN_RATIO, SEED = 0.8, 256
+
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datasets", "config", f"{ds}.yml")) as f:
+        conf = yaml.safe_load(f)
+
+    data = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datasets", "data", f"{ds}.csv"), sep = conf.get("sep", ","))
+    
+    target = conf["target_col"]["name"]
+    y = encode_target(data[target], conf)[target].astype(int)
+    X = data.drop(columns = [target])
+
+    Xtr, Xte, ytr, yte = train_test_split(X, y, train_size = TRAIN_RATIO, random_state = SEED, stratify = y)
+
+    pipe = init_preprocessing_pipeline(conf)
+    Z = pipe.fit_transform(pd.concat([Xtr, Xte], ignore_index = True))
+    
+    cols = [c.split("__")[-1] for c in pipe.named_steps["preprocessor"].get_feature_names_out()]
+    Z = pd.DataFrame(Z, columns = cols).astype(float)
+
+    return dict(conf = conf, pipe = pipe, cols = cols, Ztr = Z.iloc[:len(Xtr)].reset_index(drop = True), ytr = ytr.to_numpy())
+
+
+def _align(H, S, R):
+    S2 = np.empty_like(S)
+    worst = 1.0
+
+    for j in range(R.shape[1]):
+        if np.std(H[:, j]) < 1e-12:
+            S2[:, j] = R[0, j]
+            continue
+
+        a, b = np.polyfit(H[:, j], R[:, j], 1)
+        r = np.corrcoef(H[:, j], R[:, j])[0, 1] if np.std(R[:, j]) > 0 else 1.0
+        keys = np.unique(H[:, j])
+
+        if abs(r) < 0.999 and len(keys) <= 50:
+            vals = np.array([pd.Series(R[H[:, j] == k, j]).mode().iloc[0] for k in keys])
+            
+            S2[:, j] = vals[np.abs(S[:, j][:, None] - keys[None, :]).argmin(1)]
+            
+            r = 1.0 if np.allclose(vals[np.searchsorted(keys, H[:, j])], R[:, j]) else 0.0
+        else:
+            S2[:, j] = a * S[:, j] + b
+
+        worst = min(worst, abs(r))
+
+    if worst < 0.999:
+        raise ValueError(f"cannot align columns (min |r| = {worst:.4f})")
+
+    return S2
+
+
+def load_synthetic(ds, method, run):
+    o = load_original(ds)
+    
+    cols = o["cols"]
+    n = len(o["Ztr"])
+
+    A = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "evaluation", ds, "datasets", method, f"{run}.csv"), sep = o["conf"].get("sep", ","))
+    
+    ycol = A.columns[-1]
+    yA = A[ycol]
+
+    if yA.dtype == object or not set(pd.unique(yA)) <= {0, 1}:
+        vc = yA.value_counts()
+        yA = yA.map({vc.idxmax(): 0, vc.idxmin(): 1})
+
+    if not (yA.to_numpy().astype(int)[n:] == 1).all():
+        raise ValueError(f"{ds}/{method}/{run}: appended rows are not all minority")
+
+    numeric = all(np.issubdtype(A[c].dtype, np.number) for c in cols if c in A.columns)
+
+    if method == "TabDDPM" or not numeric:
+        S = pd.DataFrame(o["pipe"].transform(A.drop(columns = [ycol]).iloc[n:]), columns = cols).to_numpy(float)
+    else:
+        H = A[cols].iloc[:n].to_numpy(float)
+        S = A[cols].iloc[n:].to_numpy(float)
+        R = o["Ztr"].to_numpy(float)
+
+        if not np.allclose(H, R, atol = 1e-6):
+            S = _align(H, S, R)
+
+    return S[np.isfinite(S).all(1)]
