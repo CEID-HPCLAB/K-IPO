@@ -92,15 +92,18 @@ class KIPOSelector:
             raise BudgetExhausted(f"[ERROR] Futility check failed. Stopping augmentation")
 
     
-    def select(self, X_train, y_train, X_test, y_test, ratio = 1, generator = "smotenc", nominal_cols = None, preprocessing = None, **gen_args):
+    def select(self, X_train, y_train, X_test = None, y_test = None, ratio = 1, generator = "smotenc", nominal_cols = None, preprocessing = None, pool = None, **gen_args):
         if nominal_cols is not None:
             self.nominal_cols = [X_train.columns.get_loc(c) for c in nominal_cols]
+
+        if pool is not None:
+            pos = 0
         
         if self.feature_importance is None:
             self.feature_importance = compute_importance(score = self.score,
-                                                        X_train = pd.concat([X_train, X_test], axis = 0), 
-                                                        y_train = pd.concat([y_train, y_test], axis = 0).values.ravel(), 
-                                                        X_test = X_test, y_test = y_test.values.ravel(), 
+                                                        X_train = pd.concat([X_train, X_test] if X_test is not None else [X_train], axis = 0), 
+                                                        y_train = pd.concat([y_train, y_test] if y_test is not None else [y_train], axis = 0).values.ravel(), 
+                                                        X_test = X_test if X_test is not None else None, y_test = y_test.values.ravel() if y_test is not None else None, 
                                                         nominal_cols = self.nominal_cols,
                                                         **self.imp_args)
                                            
@@ -113,6 +116,9 @@ class KIPOSelector:
         self.min_block_size =  min(int(total_needed_samples * 0.05), 50) if self.min_block_size is None else self.min_block_size
 
         trace = []; self._outcomes = []; self._finish_prob = np.nan; self._p_upper = np.nan
+
+        if pool is not None and not isinstance(pool, pd.DataFrame):
+            pool = pd.DataFrame(pool, columns = X_train.columns)
 
         seed_generator = np.random.default_rng(int(time())); gen_args.setdefault("random_state", seed_generator.integers(0, 2**31 - 1).item())
 
@@ -144,7 +150,14 @@ class KIPOSelector:
                 
                 block_size = min(self.max_block_size, total_needed_samples); self.min_block_size = min(self.min_block_size, block_size)
 
-                data_pool = generate_data_pool(generator, X_train, y_train, block_size, **gen_args).reset_index(drop = True)
+                if pool is not None:
+                    data_pool = pool.iloc[pos:pos + block_size]; pos += data_pool.shape[0]
+                    if data_pool.shape[0]  == 0:
+                        raise BudgetExhausted(f"[ERROR] No more samples left in the provided pool. Stopping augmentation")
+                else:
+                    data_pool = generate_data_pool(generator, X_train, y_train, block_size, **gen_args)
+
+                data_pool.reset_index(drop = True, inplace = True)
 
                 num_pools += 1; generated_samples += data_pool.shape[0]
 
@@ -213,8 +226,8 @@ class KIPOSelector:
         except BudgetExhausted as e:
             state = str(e)
                     
-        aug_imp = compute_importance(score = self.score, X_train = X_train, y_train = y_train.values.ravel(), 
-                                    X_test = X_test, y_test = y_test.values.ravel(), nominal_cols = self.nominal_cols, **self.imp_args)   
+        aug_imp = compute_importance(score = self.score, X_train = X_train, y_train = y_train.values.ravel(), X_test = X_test if X_test is not None else None, 
+                                     y_test = y_test.values.ravel() if y_test is not None else None, nominal_cols = self.nominal_cols, **self.imp_args)   
         
         info = {
             "generator": generator,
